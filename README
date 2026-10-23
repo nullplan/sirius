@@ -1,0 +1,26 @@
+sirius libc
+===========
+
+What is this?
+-------------
+
+Goal of the project is to be a complete implementation of the C23 and POSIX-2024
+standards from first principles. Project language will be C11. Project is done
+when current util-linux compiles against it.
+
+Idea is to do all of these things to teach me about the available functions and
+ideas present in the lib.
+
+What is this not?
+-----------------
+
+A production-ready libc. I mean, you can use it, in theory. I don't want you to,
+and I accept no liability if you do (that's what the license means). Speaking of
+license, it is GPL3. Not LGPL, *full* GPL.
+
+Supported architectures
+-----------------------
+
+Initial set of architectures will be ARM32 (EABI), AArch64, i386 (80486DX++,
+I am not supporting external FPUs of they need special treatment), x86_64,
+PowerPC (Secure PLT ABI), and PowerPC64 (ELFv2 ABI).
