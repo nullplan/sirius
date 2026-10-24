@@ -35,6 +35,8 @@ if not os.path.isdir(f"{srcdir}/arch/{arch}"):
 
 cflags += [ "-nostdinc", "-isystem",f"{srcdir}/include", "-isystem",f"{srcdir}/arch/{arch}", "-I", f"{srcdir}/src/include" ]
 
+if not any(s.startswith("-O") for s in cflags): cflags.append("-O3")
+
 def obj_file_name(srcfile):
     s = srcfile.removeprefix(f"{srcdir}/")
     s = s.removeprefix("src/")
