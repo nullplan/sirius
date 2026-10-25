@@ -9,4 +9,4 @@ _start:
 .hidden _start_c
     call _start_c
     ud2
-.size _start_c
+.size _start, . - _start

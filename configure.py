@@ -56,7 +56,7 @@ with open("build.ninja", "w") as f:
     depfile = $out.d
 
 rule as
-    command = {" ".join(cc + cflags)} -c -o $out $in
+    command = {" ".join(cc + cflags)} -Wa,-noexecstack -c -o $out $in
 
 rule ldr
     command = {" ".join(cc + cflags)} -r -o $out $in
