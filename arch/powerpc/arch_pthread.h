@@ -1,0 +1,6 @@
+static inline uintptr_t __get_tp(void)
+{
+    register uintptr_t rv __asm__("r2");
+    __asm__("" : "=r"(rv));
+    return rv;
+}
