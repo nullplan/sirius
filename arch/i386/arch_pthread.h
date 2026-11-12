@@ -4,3 +4,4 @@ static inline uintptr_t __get_tp(void)
     __asm__("movl %%gs:0, %0" : "=r"(rv));
     return rv;
 }
+#define TLS_VARIANT_2

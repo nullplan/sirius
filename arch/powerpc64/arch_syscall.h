@@ -1,0 +1,2 @@
+#define PPC_FEATURE2_SCV  0x00100000
+#define ARCH_HAS_NEG_SYSRET (!(__getauxval(AT_HWCAP2) & PPC_FEATURE2_SCV))

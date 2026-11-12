@@ -1,16 +1,35 @@
 #include "pthread.h"
 #include "cpu.h"
+#include <elf.h>
 
 char **__environ;
 
-void __init_libc(long *sp)
+#define AUX_CNT (AT_SYSINFO_EHDR + 1)
+hidden const size_t *__auxv;
+
+hidden size_t __get_sysinfo(const size_t *);
+static size_t dummy0(const size_t *foo) { return 0; }
+weak_alias(__get_sysinfo, dummy0);
+
+void __init_libc(int argc, char **argv)
 {
     static struct __pthread pt;
-    int argc = *sp;
-    char **argv = (char **)(sp + 1);
     char **envp = argv + argc + 1;
     __environ = envp;
+    size_t *auxv = (void *)envp;
+    while (*auxv++);
+    __auxv = auxv;
+    size_t aux[AUX_CNT] = {0};
+    for (; *auxv; auxv += 2)
+    {
+        if (*auxv < 8 * sizeof (size_t))
+            aux[0] |= 1ul << *auxv;
+        if (*auxv < AUX_CNT)
+            aux[auxv[0]] = auxv[1];
+    }
+
     pt.self = &pt;
-    if (__set_thread_area((uintptr_t)&pt))
+    pt.sysinfo = __get_sysinfo(aux);
+    if (__set_thread_area(__adjust_thread_ptr(&pt)))
         a_crash();
 }

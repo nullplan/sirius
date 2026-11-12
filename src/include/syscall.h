@@ -19,4 +19,14 @@ extern hidden long __early_syscall(long, long, long, long, long, long, long);
 #define early_syscall4(nr, a, b, c, d) __early_syscall((long)(a), (long)(b), (long)(c), (long)(d), 0, 0, nr)
 #define early_syscall5(nr, a, b, c, d, e) __early_syscall((long)(a), (long)(b), (long)(c), (long)(d), (long)(e), 0, nr)
 #define early_syscall6(nr, a, b, c, d, e, f) __early_syscall((long)(a), (long)(b), (long)(c), (long)(d), (long)(e), (long)(f), nr)
+
+extern hidden long __syscall0(long);
+extern hidden long __syscall1(long, long);
+extern hidden long __syscall2(long, long, long);
+extern hidden long __syscall3(long, long, long, long);
+extern hidden long __syscall4(long, long, long, long, long);
+extern hidden long __syscall5(long, long, long, long, long, long);
+extern hidden long __syscall6(long, long, long, long, long, long, long);
+extern hidden long __syscall_ret(long);
+extern hidden long __set_errno(long);
 #endif
