@@ -29,4 +29,13 @@ extern hidden long __syscall5(long, long, long, long, long, long);
 extern hidden long __syscall6(long, long, long, long, long, long, long);
 extern hidden long __syscall_ret(long);
 extern hidden long __set_errno(long);
+
+#define syscall(...) __SYSCALL_CONCAT(syscall, __SYSCALL_NARGS(__VA_ARGS__))(__VA_ARGS__)
+#define syscall0(nr) __syscall0(nr)
+#define syscall1(nr, a) __syscall1((long)(a), nr)
+#define syscall2(nr, a, b) __syscall2((long)(a), (long)(b), nr)
+#define syscall3(nr, a, b, c) __syscall3((long)(a), (long)(b), (long)(c), nr)
+#define syscall4(nr, a, b, c, d) __syscall4((long)(a), (long)(b), (long)(c), (long)(d), nr)
+#define syscall5(nr, a, b, c, d, e) __syscall5((long)(a), (long)(b), (long)(c), (long)(d), (long)(e), nr)
+#define syscall6(nr, a, b, c, d, e, f) __syscall6((long)(a), (long)(b), (long)(c), (long)(d), (long)(e), (long)(f), nr)
 #endif
