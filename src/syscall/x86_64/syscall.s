@@ -19,31 +19,56 @@
 .hidden __syscall4
 .hidden __syscall5
 .hidden __syscall6
+.hidden __syscall_ret
+.section ".text.syscall0","ax",@progbits
 __syscall0:
     mov %rdi, %rax
-    jmp 1f
+    syscall
+    mov %rax, %rdi
+    jmp __syscall_ret
+.size __syscall0, . - __syscall0
+.section ".text.syscall1","ax",@progbits
 __syscall1:
     mov %rsi, %rax
-    jmp 1f
+    syscall
+    mov %rax, %rdi
+    jmp __syscall_ret
+.size __syscall1, . - __syscall1
+.section ".text.syscall2","ax",@progbits
 __syscall2:
     mov %rdx, %rax
-    jmp 1f
+    syscall
+    mov %rax, %rdi
+    jmp __syscall_ret
+.size __syscall2, . - __syscall2
+.section ".text.syscall3","ax",@progbits
 __syscall3:
     mov %rcx, %rax
-    jmp 1f
+    syscall
+    mov %rax, %rdi
+    jmp __syscall_ret
+.size __syscall3, . - __syscall3
+.section ".text.syscall4","ax",@progbits
 __syscall4:
     mov %rcx, %r10
     mov %r8, %rax
-    jmp 1f
+    syscall
+    mov %rax, %rdi
+    jmp __syscall_ret
+.size __syscall4, . - __syscall4
+.section ".text.syscall5","ax",@progbits
 __syscall5:
     mov %rcx, %r10
     mov %r9, %rax
-    jmp 1f
+    syscall
+    mov %rax, %rdi
+    jmp __syscall_ret
+.size __syscall5, . - __syscall5
+.section ".text.syscall6","ax",@progbits
 __syscall6:
     mov %rcx, %r10
     mov 8(%rsp), %rax
-1:
     syscall
     mov %rax, %rdi
-.hidden __syscall_ret
     jmp __syscall_ret
+.size __syscall6, . - __syscall6
