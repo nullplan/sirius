@@ -1,0 +1,1 @@
+#define __STDC_ENDIAN_NATIVE__ 1234
