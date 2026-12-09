@@ -69,11 +69,60 @@ size_t mbstowcs(wchar_t *__restrict, const char *__restrict, size_t);
 size_t wcstombs(char *__restrict, const wchar_t *__resitrct, size_t);
 size_t memalignment(const void *);
 
-
 #if __STDC_VERSION__ > 202311L
 #define bsearch(k, b, n, sz, c) ((typeof(1 ? (b) : (void *)""))bsearch(k, b, n, sz, c))
 #endif
 
+#ifdef _POSIX_C_SOURCE
+#include <sys/wait.h>
+#include <fcntl.h>
+#include <sirius/types/off_t.h>
+
+int getsubopt(char **__restrict, char *const *__restrict, char **__restrict);
+
+char *mkdtemp(char *);
+int mkostemp(char *, int);
+int mkstemp(char *);
+
+int posix_memalign(void **, size_t, size_t);
+void *reallocarray(void *, size_t, size_t);
+
+char *realpath(const char *__restrict, char *__restrict);
+
+char *secure_getenv(const char *);
+int setenv(const char *, const char *, int);
+int unsetenv(const char *);
+#endif
+
+#ifdef _XOPEN_SOURCE
+long a64l(const char *);
+char *l64a(long);
+
+double drand48(void);
+double erand48(unsigned short *);
+long lrand48(void);
+long jrand48(unsigned short *);
+long mrand48(void);
+long nrand48(unsigned short *);
+void lcong48(unsigned short *);
+unsigned short *seed48(unsigned short *);
+void srand48(long);
+
+int grantpt(int);
+int posix_openpt(int);
+char *ptsname(int);
+int ptsname_r(int, char *, size_t);
+int unlockpt(int);
+
+char *initstate(unsigned, char *, size_t);
+long random(void);
+char *setstate(char *);
+void srandom(unsigned);
+
+int putenv(char *);
+
+void qsort_r(void *, size_t, size_t, int (*)(const void *, const void *, void *), void *);
+#endif
 #ifdef __cplusplus
 }
 #endif

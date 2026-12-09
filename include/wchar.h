@@ -8,10 +8,12 @@
 #include <sirius/wchar_limits.h>
 #include <sirius/types/FILE.h>
 #include <sirius/types/va_list.h>
+#include <sirius/features.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
 typedef int wint_t;
 struct tm;
 #define WEOF (-1)
@@ -83,6 +85,31 @@ size_t wcsrtombs(char *__restrict, const wchar_t **__restrict, size_t, mbstate_t
 #define wcspbrk(s, r) (typeof(1? (s) : (wchar_t *)L"")wcspbrk(s, r))
 #define wcsstr(h, n) (typeof(1? (h) : (wchar_t *)L"")wcsstr(h, n))
 #define wmemchr(s, c, n) (typeof(1? (s) : (wchar_t *)L"")wmemchr(s, c, n))
+#endif
+
+#ifdef _POSIX_C_SOURCE
+#include <sirius/types/locale_t.h>
+
+size_t        mbsnrtowcs(wchar_t *__restrict, const char **__restrict, size_t, size_t, mbstate_t *__restrict);
+FILE         *open_wmemstream(wchar_t **, size_t *);
+wchar_t      *wcpcpy(wchar_t *__restrict, const wchar_t *__restrict);
+wchar_t      *wcpncpy(wchar_t *__restrict, const wchar_t *__restrict, size_t);
+int           wcscasecmp(const wchar_t *, const wchar_t *);
+int           wcscasecmp_l(const wchar_t *, const wchar_t *, locale_t);
+int           wcscoll_l(const wchar_t *, const wchar_t *, locale_t);
+wchar_t      *wcsdup(const wchar_t *);
+size_t        wcslcat(wchar_t *__restrict, const wchar_t *__restrict, size_t);
+size_t        wcslcpy(wchar_t *__restrict, const wchar_t *__restrict, size_t);
+int           wcsncasecmp(const wchar_t *, const wchar_t *, size_t);
+int           wcsncasecmp_l(const wchar_t *, const wchar_t *, size_t, locale_t);
+size_t        wcsnlen(const wchar_t *, size_t);
+size_t        wcsnrtombs(char *__restrict, const wchar_t **__restrict, size_t, size_t, mbstate_t *__restrict);
+size_t        wcsxfrm_l(wchar_t *__restrict, const wchar_t *__restrict, size_t, locale_t);
+#endif
+
+#ifdef _XOPEN_SOURCE
+int           wcswidth(const wchar_t *, size_t);
+int           wcwidth(wchar_t);
 #endif
 
 #ifdef __cplusplus

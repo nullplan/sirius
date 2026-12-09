@@ -27,4 +27,25 @@
 #define __deprecated
 #endif
 
+#if defined _GNU_SOURCE && !defined _BSD_SOURCE
+#define _BSD_SOURCE
+#endif
+#if defined _GNU_SOURCE && !defined _XOPEN_SOURCE
+#define _XOPEN_SOURCE
+#endif
+#if defined _XOPEN_SOURCE && !defined _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE
+#endif
+
+#ifdef _XSI_SOURCE
+#define __NSX(x) x
+#else
+#define __NSX(x) __ ## x
+#endif
+#ifdef _GNU_SOURCE
+#define __NSG(x) x
+#else
+#define __NSG(x) __ ## x
+#endif
+
 #endif

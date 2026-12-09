@@ -17,7 +17,7 @@ typedef struct { long long __pos; } fpos_t;
 #define _IOLBF  1
 #define _IOFBF  2
 
-#define BUFSIZ  3600
+#define BUFSIZ  8000
 #define EOF (-1)
 #define FOPEN_MAX       1024
 #define FILENAME_MAX    4096
@@ -84,6 +84,33 @@ int feof(FILE *);
 int ferror(FILE *);
 void perror(const char *);
 
+#ifdef _POSIX_C_SOURCE
+#include <sirius/types/off_t.h>
+#include <sirius/types/ssize_t.h>
+#define L_ctermid 9
+
+char *ctermid(char *);
+int dprintf(int, const char *__restrict, ...);
+FILE *fdopen(int, const char *);
+int fileno(FILE *);
+void flockfile(FILE *);
+FILE *fmemopen(void *__restrict, size_t, const char *__restrict);
+int fseeko(FILE *, off_t, int);
+off_t ftello(FILE *);
+int ftrylockfile(FILE *);
+void funlockfile(FILE *);
+int getc_unlocked(FILE *);
+int getchar_unlocked(void);
+ssize_t getdelim(char **__restrict, size_t *__restrict, int, FILE *__restrict);
+ssize_t getline(char **__restrict, size_t *__restrict, FILE *__restrict);
+FILE *open_memstream(char **, size_t);
+int pclose(FILE *);
+FILE *popen(const char *, const char *);
+int putc_unlocked(int, FILE *);
+int putchar_unlocked(int);
+int renameat(int, const char *, int, const char *);
+int vdprintf(int, const char *__restrict, va_list);
+#endif
 
 #ifdef __cplusplus
 }
