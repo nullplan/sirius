@@ -3,6 +3,8 @@
 #include <elf.h>
 
 char **__environ;
+weak_alias(environ, __environ);
+weak_alias(_environ, __environ);
 
 #define AUX_CNT (AT_SYSINFO_EHDR + 1)
 hidden const size_t *__auxv;
