@@ -96,6 +96,12 @@ sys/uio.h
 syslog.h
 utmpx.h
 "
+
+EXT_HEADERS="$XSI_HEADERS
+sys/ioctl.h
+sys/sysmacros.h
+elf.h"
+
 run_test() {
     for header in $2; do
         echo "#include <$header>" > test.c && $CC -c -o /dev/null -nostdinc -isystem include -isystem arch/$ARCH $1 test.c || exit
@@ -106,4 +112,5 @@ run_test -std=c99 "$ISO_C99_HEADERS" \
     && run_test -std=c11 "$ISO_C11_HEADERS" \
     && run_test -std=c23 "$ISO_C23_HEADERS" \
     && run_test "-std=c23 -D_POSIX_C_SOURCE" "$POSIX_HEADER" \
-    && run_test "-std=c23 -D_XOPEN_SOURCE" "$XSI_HEADERS"
+    && run_test "-std=c23 -D_XOPEN_SOURCE" "$XSI_HEADERS" \
+    && run_test "-std=c23 -D_GNU_SOURCE" "$EXT_HEADERS"
