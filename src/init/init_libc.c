@@ -1,3 +1,4 @@
+#include "libc.h"
 #include "pthread.h"
 #include "cpu.h"
 #include <elf.h>
@@ -34,4 +35,5 @@ void __init_libc(int argc, char **argv)
     pt.sysinfo = __get_sysinfo(aux);
     if (__set_thread_area(__adjust_thread_ptr(&pt)))
         a_crash();
+    __run_constructors();
 }
