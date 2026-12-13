@@ -1085,7 +1085,6 @@ char *strrchr(const char *, int);
 size_t strspn(const char *, const char *);
 char *strstr(const char *, const char *);
 char *strtok(char *__restrict, const char *__restrict);
-void *memset_explicit(void *, int, size_t);
 char *strerror(int);
 void *memmem(const void *, size_t, const void *, size_t);
 char *stpcpy(char *__restrict, const char *__restrict);
