@@ -1066,10 +1066,6 @@ int putenv(char *);
 void qsort_r(void *, size_t, size_t, int (*)(const void *, const void *, void *), void *);
 
 /* include/string.h */
-void *memcpy(void *__restrict, const void *__restrict, size_t);
-void *memmove(void *, const void *, size_t);
-void *memset(void *, int, size_t);
-int memcmp(const void *, const void *, size_t);
 void *memccpy(void *__restrict, const void *__restrict, int, size_t);
 char *strcpy(char *__restrict, const char *__restrict);
 char *strncpy(char *__restrict, const char *__restrict, size_t);
