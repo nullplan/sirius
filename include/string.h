@@ -17,7 +17,7 @@ void *memccpy(void *__restrict, const void *__restrict, int, size_t);
 char *strcpy(char *__restrict, const char *__restrict);
 char *strncpy(char *__restrict, const char *__restrict, size_t);
 char *strdup(const char *);
-char *strndup(const char *);
+char *strndup(const char *, size_t);
 char *strcat(char *__restrict, const char *__restrict);
 char *strncat(char *__restrict, const char *__restrict, size_t);
 int strcmp(const char *, const char *);
