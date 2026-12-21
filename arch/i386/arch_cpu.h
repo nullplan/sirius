@@ -1,3 +1,10 @@
+#define a_cas a_cas
+static inline int a_cas(volatile int *p, int e, int n)
+{
+    __asm__("lock; cmpxchgl %2, %0" : "+m"(*p), "+a"(e) : "r"(n));
+    return e;
+}
+
 static inline _Noreturn void a_crash(void)
 {
     __asm__("ud2");
