@@ -14,6 +14,8 @@ hidden size_t __get_sysinfo(const size_t *);
 static size_t dummy0(const size_t *foo) { return 0; }
 weak_alias(__get_sysinfo, dummy0);
 
+hidden size_t __pagesz;
+
 void __init_libc(int argc, char **argv)
 {
     static struct __pthread pt;
@@ -30,6 +32,8 @@ void __init_libc(int argc, char **argv)
         if (*auxv < AUX_CNT)
             aux[auxv[0]] = auxv[1];
     }
+
+    __pagesz = aux[AT_PAGESZ];
 
     pt.self = &pt;
     pt.sysinfo = __get_sysinfo(aux);
