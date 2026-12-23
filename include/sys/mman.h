@@ -6,6 +6,8 @@
 #include <sirius/types/size_t.h>
 #include <fcntl.h>
 
+#define MAP_FAILED ((void *)-1)
+
 #define PROT_READ       0x1
 #define PROT_WRITE      0x2
 #define PROT_EXEC       0x4
@@ -15,6 +17,10 @@
 #define PROT_GROWSUP    0x02000000
 
 #define MAP_TYPE        0x0f
+#define MAP_SHARED      1
+#define MAP_PRIVATE     2
+#define MAP_SHARED_VALIDATE 3
+#define MAP_DROPABLE    8
 #define MAP_FIXED       0x10
 #define MAP_ANONYMOUS   0x20
 #define MAP_ANON MAP_ANONYMOUS
