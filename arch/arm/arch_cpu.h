@@ -59,6 +59,24 @@ static inline int a_sc(volatile int *p, int v)
 }
 #endif
 
+#if __ARM_ARCH >= 5 && (!defined __thumb__ || defined __thumb2__)
+#define a_clz a_clz
+static inline int a_clz(size_t x)
+{
+    __asm__("clz %0, %1" : "=r"(x) : "r"(x));
+    return x;
+}
+#endif
+
+#if __ARM_ARCH >= 7 || defined __ARM_ARCH_6T2__
+#define a_ctz a_ctz
+static inline int a_ctz(size_t x)
+{
+    __asm__("rbits %0, %1; clz %0, %0" : "=r"(x) : "r"(x));
+    return x;
+}
+#endif
+
 static inline _Noreturn void a_crash(void)
 {
     __asm__(".syntax unified\n\tudf 0");

@@ -12,6 +12,20 @@ static inline void *a_cas_p(void *volatile *p, void *e, void *n)
     return e;
 }
 
+#define a_clz a_clz
+static inline int a_clz(size_t x)
+{
+    __asm__("bsr %1, %0" : "=r"(x) : "r"(x) : "cc");
+    return x;
+}
+
+#define a_ctz a_ctz
+static inline int a_ctz(size_t x)
+{
+    __asm__("bsf %1, %0" : "=r"(x) : "r"(x) : "cc");
+    return x;
+}
+
 static inline _Noreturn void a_crash(void)
 {
     __asm__("ud2");

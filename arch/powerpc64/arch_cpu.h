@@ -43,6 +43,22 @@ static inline int a_sc_p(void *volatile *p, void *v)
     return cr & 0x20000000;
 }
 
+#define a_clz a_clz
+static inline int a_clz(size_t x)
+{
+    __asm__("cntlzd %0, %1" : "=r"(x) : "r"(x));
+    return x;
+}
+
+#ifdef __ARCH_PWR9
+#define a_ctz a_ctz
+static inline int a_ctz(size_t x)
+{
+    __asm__("cnttzd %0, %1" : "=r"(x) : "r"(x));
+    return x;
+}
+#endif
+
 static inline _Noreturn void a_crash(void)
 {
     __asm__(".long 0");
