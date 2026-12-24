@@ -49,7 +49,7 @@ size_t strlen(const char *);
 
 void *memmem(const void *, size_t, const void *, size_t);
 char *stpcpy(char *__restrict, const char *__restrict);
-char *stpncpy(char *__restrict, const char *__restric,t size_t);
+char *stpncpy(char *__restrict, const char *__restrict, size_t);
 int strcoll_l(const char *, const char *, locale_t);
 char *strerror_l(int, locale_t);
 int strerror_r(int, char *, size_t);
