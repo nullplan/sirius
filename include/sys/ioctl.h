@@ -4,6 +4,7 @@
 #include <bits/wordsize.h>
 #include <stdint.h>
 #include <bits/ioctl.h>
+#include <termios.h>
 
 #define _IOC(dir,type,nr,size) ((nr) | (type) << _IOC_NRBITS | (size) << (_IOC_NRBITS + _IOC_TYPEBITS) | (dir) << (_IOC_NRBITS + _IOC_TYPEBITS + _IOC_SIZEBITS))
 #define _IO(type,nr) _IOC(_IOC_NONE,type,nr,0)
