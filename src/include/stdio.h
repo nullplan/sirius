@@ -59,8 +59,8 @@ extern hidden FILE *const __stdin_used;
 extern hidden FILE *const __stdout_used;
 extern hidden FILE *const __stderr_used;
 
-hidden int __flockfile(FILE *f);
-hidden void __funlockfile(FILE *f);
+hidden int __flockfile(FILE *);
+hidden void __funlockfile(FILE *);
 #define FLOCK(f) do { int __needs_unlock = __flockfile(f)
 #define FUNLOCK(f) if (__needs_unlock) __funlockfile(f); } while (0)
 

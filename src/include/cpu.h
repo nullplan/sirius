@@ -4,6 +4,13 @@
 #include <stdint.h>
 #include "arch_cpu.h"
 
+#ifndef a_barrier
+static inline void a_barrier(void)
+{
+    __asm__("" ::: "memory");
+}
+#endif
+
 #ifndef a_cas
 static inline int a_cas(volatile int *p, int e, int n)
 {

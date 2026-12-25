@@ -15,6 +15,7 @@ struct __pthread
     size_t canary;          /* x86 ABI: sixth element is the stack canary */
 #endif
     int errno_val;
+    int tid;
 
 #ifndef TLS_VARIANT_2
     size_t canary;          /* PowerPC ABI: penultimate element is the stack canary */

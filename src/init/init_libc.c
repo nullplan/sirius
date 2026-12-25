@@ -3,6 +3,7 @@
 #include "cpu.h"
 #include <elf.h>
 #include <stdio.h>
+#include "syscall.h"
 
 char **__environ;
 weak_alias(environ, __environ);
@@ -43,6 +44,7 @@ void __init_libc(int argc, char **argv)
     pt.sysinfo = __get_sysinfo(aux);
     if (__set_thread_area(__adjust_thread_ptr(&pt)))
         a_crash();
+    pt.tid = syscall(SYS_gettid);
     __init_stdio_list();
     __run_constructors();
 }
