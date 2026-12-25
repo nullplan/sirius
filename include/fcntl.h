@@ -90,7 +90,7 @@ struct flock {
 #define O_EXEC O_PATH
 #define O_SEARCH O_PATH
 
-#define AT_FDWCD    (-100)
+#define AT_FDCWD    (-100)
 #define AT_SYMLINK_NOFOLLOW 0x100
 #define AT_SYMLINK_FOLLOW   0x400
 #define AT_NO_AUTOMOUNT     0x800

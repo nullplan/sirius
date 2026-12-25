@@ -64,4 +64,7 @@ hidden void __funlockfile(FILE *);
 #define FLOCK(f) do { int __needs_unlock = __flockfile(f)
 #define FUNLOCK(f) if (__needs_unlock) __funlockfile(f); } while (0)
 
+hidden int __open_mode(const char *);
+hidden FILE *__fdopen(int, int);
+
 #endif
