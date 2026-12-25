@@ -914,16 +914,8 @@ unsigned long stdc_bit_ceil_ul(unsigned long);
 unsigned long long stdc_bit_ceil_ull(unsigned long long);
 
 /* include/stdio.h */
-extern FILE *const stdin;
-extern FILE *const stdout;
-extern FILE *const stderr;
-int remove(const char *);
-int rename(const char *, const char *);
 FILE *tmpfile(void);
 char *tmpnam(char *s);
-int fclose(FILE *);
-int fflush(FILE *);
-FILE *fopen(const char *__restrict, const char *__restrict);
 FILE *freopen(const char *__restrict, const char *__restrict, FILE *__restrict);
 void setbuf(FILE *__restrict, char *__restrict);
 int setvbuf(FILE *__restrict, char *__restrict, int, size_t);
