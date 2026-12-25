@@ -16,4 +16,6 @@ extern hidden size_t __pagesz;
 #define PAGE_SIZE __pagesz
 #endif
 
+extern hidden int __threaded;
+
 #endif
