@@ -2,6 +2,7 @@
 #include "pthread.h"
 #include "cpu.h"
 #include <elf.h>
+#include <stdio.h>
 
 char **__environ;
 weak_alias(environ, __environ);
@@ -15,6 +16,9 @@ static size_t dummy0(const size_t *foo) { return 0; }
 weak_alias(__get_sysinfo, dummy0);
 
 hidden size_t __pagesz;
+
+static void dummy(void) {}
+weak_alias(__init_stdio_list, dummy);
 
 void __init_libc(int argc, char **argv)
 {
@@ -39,5 +43,6 @@ void __init_libc(int argc, char **argv)
     pt.sysinfo = __get_sysinfo(aux);
     if (__set_thread_area(__adjust_thread_ptr(&pt)))
         a_crash();
+    __init_stdio_list();
     __run_constructors();
 }
