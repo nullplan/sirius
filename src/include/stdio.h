@@ -67,4 +67,6 @@ hidden void __funlockfile(FILE *);
 hidden int __open_mode(const char *);
 hidden FILE *__fdopen(int, int);
 
+hidden size_t __fwritex(FILE *, const unsigned char *, size_t);
+
 #endif
