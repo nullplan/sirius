@@ -931,7 +931,6 @@ int vscanf(const char *__restrict, va_list);
 int vsnprintf(char *__restrict, size_t, const char *__restrict, va_list);
 int vsprintf(char *__restrict, const char *__restrict, va_list);
 int vsscanf(const char *__restrict, const char *__restrict, va_list);
-char *fgets(char *__restrict, int, FILE *__restrict);
 int fputs(const char *__restrict, FILE *__restrict);
 int puts(const char *);
 int ungetc(int, FILE *);
