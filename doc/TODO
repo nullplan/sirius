@@ -932,7 +932,6 @@ int vsnprintf(char *__restrict, size_t, const char *__restrict, va_list);
 int vsprintf(char *__restrict, const char *__restrict, va_list);
 int vsscanf(const char *__restrict, const char *__restrict, va_list);
 int ungetc(int, FILE *);
-size_t fread(void *__restrict, size_t, size_t, FILE *__restrict);
 size_t fwrite(const void *__restrict, size_t, size_t, FILE *__restrict);
 int fgetpos(FILE *__restrict, fpos_t *__restrict);
 int fseek(FILE *, long, int);
