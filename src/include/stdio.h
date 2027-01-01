@@ -71,4 +71,20 @@ hidden FILE *__fdopen(int, int);
 
 hidden size_t __fwritex(FILE *, const unsigned char *, size_t);
 
+#define FLG(x) (1 << ((x) - ' '))
+#define FLG_MARK FLG(' ')
+#define FLG_LEFT FLG('-')
+#define FLG_SIGN FLG('+')
+#define FLG_ZERO FLG('0')
+#define FLG_THOU FLG('\'')
+#define FLG_ALTF FLG('#')
+
+enum fmt {
+    fmt_float,
+    fmt_double,
+    fmt_long_double,
+};
+
+hidden size_t __fmt_fp(FILE *, long double, int, int, int, int, enum fmt);
+
 #endif
