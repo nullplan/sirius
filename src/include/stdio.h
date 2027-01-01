@@ -21,6 +21,8 @@ struct __file {
     FILE *next, *prev;
     FILE *lnext, *lprev;
     int lock;
+    int waiters;
+    void *cookie;
 };
 
 #define UNGET   8
