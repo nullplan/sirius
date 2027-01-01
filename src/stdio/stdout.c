@@ -5,7 +5,7 @@
 static size_t stdout_write(FILE *f, const void *buf, size_t sz)
 {
     struct winsize wsz;
-    if (!(f->flags & F_SETBUF) && syscall(SYS_ioctl, TIOCGWINSZ, &wsz) != 0)
+    if (!(f->flags & F_SETBUF) && syscall(SYS_ioctl, f->fd, TIOCGWINSZ, &wsz) != 0)
         f->lbf = -1;
     f->write = __stdio_write;
     return __stdio_write(f, buf, sz);
