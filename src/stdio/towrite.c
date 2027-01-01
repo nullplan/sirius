@@ -9,3 +9,4 @@ hidden void __towrite(FILE *f)
     f->pos = f->buf;
     f->end = f->buf + f->buf_size;
 }
+hidden void (*const __towrite_needs_stdio_exit)(void) = __stdio_exit_needed;
