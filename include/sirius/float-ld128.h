@@ -7,6 +7,7 @@
 #define LDBL_MAX_10_EXP     4932
 #define LDBL_MAX            0x1.ffffffffffffffffffffffffffffp16383L
 #define LDBL_NORM_MAX       LDBL_MAX
+#define LDBL_EPSILON        0x1p-112L
 #define LDBL_MIN            0x1p-16382L
 #define LDBL_TRUE_MIN       0x1p-16494L
 

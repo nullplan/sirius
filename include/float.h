@@ -52,4 +52,5 @@ int __flt_rounds(void);
 #define DBL_MIN         0x1p-1022
 #define DBL_TRUE_MIN    0x1p-1074
 
+#include <bits/float.h>
 #endif
