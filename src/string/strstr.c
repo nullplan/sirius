@@ -1,5 +1,6 @@
 #include <string.h>
 #include <stdint.h>
+#include "libc.h"
 
 static char *twobyte_strstr(const unsigned char *hs, const unsigned char *ns)
 {
@@ -69,10 +70,6 @@ static struct factorization maximum_suffix(const unsigned char *n, size_t nl, in
     }
     return (struct factorization){ip, p};
 }
-
-#define NBPW (8 * sizeof (size_t))
-#define MIN(a, b) ((a) < (b)? (a) : (b))
-#define MAX(a, b) ((a) > (b)? (a) : (b))
 
 static char *twoway_strstr(const unsigned char *h, const unsigned char *n)
 {

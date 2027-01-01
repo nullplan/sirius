@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-
-#define MIN(a, b) ((a) < (b)? (a) : (b))
+#include "libc.h"
 
 size_t fread(void *restrict vb, size_t sz, size_t n, FILE *restrict f)
 {

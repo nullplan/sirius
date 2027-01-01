@@ -18,4 +18,8 @@ extern hidden size_t __pagesz;
 
 extern hidden int __threaded;
 
+#define NBPW (8 * sizeof (size_t))
+#define MIN(a, b) ((a) < (b)? (a) : (b))
+#define MAX(a, b) ((a) > (b)? (a) : (b))
+
 #endif
