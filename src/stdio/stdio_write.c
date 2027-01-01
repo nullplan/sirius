@@ -14,6 +14,7 @@ hidden size_t __stdio_write(FILE *f, const void *b, size_t len)
     struct iovec *pio = iov;
     int iovlen = 2;
     size_t rv = 0;
+    if (!len) iovlen = 1;
     for (;;)
     {
         ssize_t wrlen;
@@ -37,7 +38,7 @@ hidden size_t __stdio_write(FILE *f, const void *b, size_t len)
             iovlen--;
             pio++;
         }
-        if (iovlen == 1) rv += wrlen;
+        if (pio == iov + 1) rv += wrlen;
         pio->iov_base = (char *)pio->iov_base + wrlen;
         pio->iov_len -= wrlen;
     }
