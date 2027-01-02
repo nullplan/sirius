@@ -1040,7 +1040,6 @@ void qsort_r(void *, size_t, size_t, int (*)(const void *, const void *, void *)
 char *strdup(const char *);
 char *strndup(const char *, size_t);
 char *strtok(char *__restrict, const char *__restrict);
-char *strerror(int);
 char *stpcpy(char *__restrict, const char *__restrict);
 char *stpncpy(char *__restrict, const char *__restric,t size_t);
 int strcoll_l(const char *, const char *, locale_t);
