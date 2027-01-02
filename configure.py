@@ -33,7 +33,7 @@ if not os.path.isdir(f"{srcdir}/arch/{arch}"):
     print(f"Unknown arch {arch}", file=sys.stderr)
     sys.exit(1)
 
-cflags += [ "-nostdinc", "-isystem",f"{srcdir}/include", "-isystem",f"{srcdir}/arch/{arch}", "-I", f"{srcdir}/src/include", "-fno-stack-protector" ]
+cflags += [ "-D_XOPEN_SOURCE", "-nostdinc", "-isystem",f"{srcdir}/include", "-isystem",f"{srcdir}/arch/{arch}", "-I", f"{srcdir}/src/include", "-fno-stack-protector" ]
 
 if not any(s.startswith("-O") for s in cflags): cflags.append("-O3")
 
