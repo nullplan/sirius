@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "arch_pthread.h"
+#include <locale.h>
 
 struct __pthread
 {
@@ -16,6 +17,7 @@ struct __pthread
 #endif
     int errno_val;
     int tid;
+    locale_t loc;
 
 #ifndef TLS_VARIANT_2
     size_t canary;          /* PowerPC ABI: penultimate element is the stack canary */
@@ -45,4 +47,6 @@ static inline struct __pthread *__pthread_self(void) {
     return (void *)__get_tp();
 }
 #endif
+
+#define CURRENT_UTF8 __pthread_self()->loc->is_utf8
 #endif

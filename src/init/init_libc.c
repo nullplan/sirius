@@ -21,6 +21,10 @@ hidden size_t __pagesz;
 static void dummy(void) {}
 weak_alias(__init_stdio_list, dummy);
 
+hidden struct __localedef __global_locale = {
+    {"C", "C", "C", "C", "C", "C"}, 0
+};
+
 void __init_libc(int argc, char **argv)
 {
     static struct __pthread pt;
@@ -45,6 +49,7 @@ void __init_libc(int argc, char **argv)
     if (__set_thread_area(__adjust_thread_ptr(&pt)))
         a_crash();
     pt.tid = syscall(SYS_gettid);
+    pt.loc = &__global_locale;
     __init_stdio_list();
     __run_constructors();
 }
